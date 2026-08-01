@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ai_provider_comp_rule" model="ir.rule">
+        <field name="name">AI Provider multi-company</field>
+        <field name="model_id" ref="model_ai_provider"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="ai_request_log_comp_rule" model="ir.rule">
+        <field name="name">AI Request Log multi-company</field>
+        <field name="model_id" ref="model_ai_request_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

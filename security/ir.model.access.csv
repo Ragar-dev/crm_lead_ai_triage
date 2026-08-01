@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_provider_manager,ai.provider.manager,model_ai_provider,sales_team.group_sale_manager,1,1,1,1
+access_ai_request_log_manager,ai.request.log.manager,model_ai_request_log,sales_team.group_sale_manager,1,0,0,0
+access_ai_request_log_system,ai.request.log.system,model_ai_request_log,base.group_system,1,1,1,1
+access_crm_lead_ai_suggestion_salesman,crm.lead.ai.suggestion.salesman,model_crm_lead_ai_suggestion,sales_team.group_sale_salesman,1,1,1,0
+access_crm_lead_ai_suggestion_manager,crm.lead.ai.suggestion.manager,model_crm_lead_ai_suggestion,sales_team.group_sale_manager,1,1,1,1

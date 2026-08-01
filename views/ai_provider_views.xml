@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_provider_list" model="ir.ui.view">
+        <field name="name">ai.provider.list</field>
+        <field name="model">ai.provider</field>
+        <field name="arch" type="xml">
+            <list string="AI Providers">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="base_url"/>
+                <field name="model"/>
+                <field name="anonymize_pii"/>
+                <field name="auto_apply_score_threshold"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_provider_form" model="ir.ui.view">
+        <field name="name">ai.provider.form</field>
+        <field name="model">ai.provider</field>
+        <field name="arch" type="xml">
+            <form string="AI Provider">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. OpenAI production"/></h1>
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="active" invisible="1"/>
+                            <field name="code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="base_url"/>
+                            <field name="api_key" password="True" groups="base.group_system"/>
+                            <field name="model"/>
+                        </group>
+                        <group string="Resilience">
+                            <field name="timeout"/>
+                            <field name="max_retries"/>
+                            <field name="max_tokens"/>
+                            <field name="temperature"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Privacy &amp; Review">
+                            <field name="anonymize_pii"/>
+                            <field name="auto_apply_score_threshold"/>
+                            <field name="log_retention_days"/>
+                        </group>
+                        <group string="Cost">
+                            <field name="price_per_1k_input"/>
+                            <field name="price_per_1k_output"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="System Prompt">
+                            <field name="system_prompt" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ai_provider" model="ir.actions.act_window">
+        <field name="name">AI Providers</field>
+        <field name="res_model">ai.provider</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure an AI provider to enable lead triage
+            </p><p>
+                Point base_url at OpenAI or at a local Ollama/vLLM instance
+                to keep lead data off the network entirely.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_ai_provider"
+        name="AI Providers"
+        parent="crm.crm_menu_config"
+        action="action_ai_provider"
+        groups="sales_team.group_sale_manager"
+        sequence="30"
+    />
+</odoo>

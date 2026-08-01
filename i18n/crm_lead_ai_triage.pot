@@ -1,0 +1,728 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* crm_lead_ai_triage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260723\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-01 22:44+0000\n"
+"PO-Revision-Date: 2026-08-01 22:44+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.crm_lead_view_form_ai_triage
+msgid "<span class=\"o_stat_text\">AI Suggestions</span>"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model,name:crm_lead_ai_triage.model_ai_provider
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_form
+msgid "AI Provider"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.actions.act_window,name:crm_lead_ai_triage.action_ai_provider
+#: model:ir.ui.menu,name:crm_lead_ai_triage.menu_ai_provider
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_list
+msgid "AI Providers"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model,name:crm_lead_ai_triage.model_ai_request_log
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_form
+msgid "AI Request Log"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.actions.act_window,name:crm_lead_ai_triage.action_ai_request_log
+#: model:ir.ui.menu,name:crm_lead_ai_triage.menu_ai_request_log
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_list
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "AI Request Logs"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead__ai_score
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__ai_score
+msgid "AI Score"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_pivot
+msgid "AI Spend"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_crm_lead_ai_suggestion_form
+msgid "AI Suggestion"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.actions.act_window,name:crm_lead_ai_triage.action_crm_lead_ai_suggestion_for_lead
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead__ai_suggestion_ids
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_crm_lead_ai_suggestion_list
+msgid "AI Suggestions"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.crm_lead_view_form_ai_triage
+msgid "AI Triage"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.actions.server,name:crm_lead_ai_triage.ir_cron_ai_request_log_purge_ir_actions_server
+msgid "AI Triage: Purge Old Request Logs"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_provider__log_retention_days
+msgid "AI request logs older than this are purged by a daily cron."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.crm_lead_view_form_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_crm_lead_ai_suggestion_form
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_crm_lead_ai_suggestion_list
+msgid "Accept"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__crm_lead_ai_suggestion__state__accepted
+msgid "Accepted"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__active
+msgid "Active"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead__ai_suggestion_count
+msgid "Ai Suggestion Count"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.crm_lead_view_form_ai_triage
+msgid "Analyze with AI"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__anonymize_pii
+msgid "Anonymize Pii"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__api_key
+msgid "Api Key"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_form
+msgid "Archived"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__attempt_count
+msgid "Attempt Count"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/ai_provider.py:0
+msgid "Authentication with the AI provider failed. Check the API key."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__auto_applied_score
+msgid "Auto Applied Score"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__auto_apply_score_threshold
+msgid "Auto Apply Score Threshold"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__base_url
+msgid "Base Url"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model,name:crm_lead_ai_triage.model_crm_lead_ai_suggestion
+msgid "CRM Lead AI Triage Suggestion"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__code
+msgid "Code"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__company_id
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__company_id
+msgid "Company"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.actions.act_window,help:crm_lead_ai_triage.action_ai_provider
+msgid "Configure an AI provider to enable lead triage"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_form
+msgid "Connection"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__cost
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_form
+msgid "Cost"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__create_uid
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__create_uid
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__create_date
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__create_date
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__detected_language
+msgid "Detected Language"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.crm_lead_view_form_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_crm_lead_ai_suggestion_form
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_crm_lead_ai_suggestion_list
+msgid "Discard"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__crm_lead_ai_suggestion__state__discarded
+msgid "Discarded"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__display_name
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__display_name
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__duration_ms
+msgid "Duration (ms)"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__ai_request_log__state__error
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "Error"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__error_message
+msgid "Error Message"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.actions.act_window,help:crm_lead_ai_triage.action_ai_request_log
+msgid ""
+"Every call to an AI provider — successful, invalid or\n"
+"                failed — is logged here with duration, tokens and cost."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "Group By"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__crm_lead_ai_suggestion__intent__high
+msgid "High"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__id
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__id
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__id
+msgid "ID"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__industry
+msgid "Industry"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__input_tokens
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_list
+msgid "Input Tokens"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_provider__system_prompt
+msgid ""
+"Instructions sent as the 'system' message. Editable per provider without "
+"touching code. The lead's data is always sent as a separate 'user' message, "
+"explicitly labeled as untrusted data to analyze — never as instructions."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__intent
+msgid "Intent"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__intent_reason
+msgid "Intent Reason"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "Invalid"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "Invalid 'detected_language' field."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "Invalid 'industry' field."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "Invalid 'intent' field: %s"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "Invalid 'intent_reason' field."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "Invalid 'score' field."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "Invalid 'suggested_tags' field."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "Invalid 'summary' field."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__ai_request_log__state__invalid
+msgid "Invalid Response"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_request_log__model
+msgid "LLM model name used for this request."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__write_uid
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__write_uid
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__write_date
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__write_date
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__lead_id
+msgid "Lead"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model,name:crm_lead_ai_triage.model_crm_lead
+msgid "Lead/Opportunity"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__log_retention_days
+msgid "Log Retention Days"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__crm_lead_ai_suggestion__intent__low
+msgid "Low"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__max_retries
+msgid "Max Retries"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__max_tokens
+msgid "Max Tokens"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_provider__max_retries
+msgid ""
+"Maximum number of retries after the first attempt, only for recoverable "
+"errors (timeout, 429, 5xx). 400 and 401 are never retried."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__crm_lead_ai_suggestion__intent__medium
+msgid "Medium"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__model
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__model
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "Model"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "Month"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__name
+msgid "Name"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/ai_provider.py:0
+msgid "Network error contacting the AI provider: %s"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead.py:0
+msgid ""
+"No AI provider is configured for this company. Configure one under CRM > "
+"Configuration > AI Providers."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.actions.act_window,help:crm_lead_ai_triage.action_ai_request_log
+msgid "No AI requests logged yet"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_form
+msgid "No error"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_crm_lead_ai_suggestion__suggested_tag_ids
+msgid ""
+"Only tags that already exist in crm.tag. The module never creates new tags "
+"from model output — see DESIGN.md section 4."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__ai_provider__code__openai_compatible
+msgid "OpenAI-compatible"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_crm_lead__ai_score
+msgid ""
+"Opportunity score suggested by the AI triage assistant, 0-100. This is "
+"independent from Probability, which is Odoo's own predictive lead scoring — "
+"see README."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__output_tokens
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_list
+msgid "Output Tokens"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__crm_lead_ai_suggestion__state__pending
+msgid "Pending Review"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.actions.act_window,help:crm_lead_ai_triage.action_ai_provider
+msgid ""
+"Point base_url at OpenAI or at a local Ollama/vLLM instance\n"
+"                to keep lead data off the network entirely."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__price_per_1k_input
+msgid "Price per 1K Input Tokens"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__price_per_1k_output
+msgid "Price per 1K Output Tokens"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_form
+msgid "Privacy & Review"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__provider_id
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "Provider"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_provider__anonymize_pii
+msgid ""
+"Replace the lead's contact name and email with placeholders before sending "
+"the request. No phone field is ever sent. The analysis barely suffers since "
+"what matters is in the free-text description."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__request_log_id
+msgid "Request Log"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_provider__timeout
+msgid "Request timeout, in seconds."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__res_id
+msgid "Res"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_form
+msgid "Resilience"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_provider__base_url
+msgid ""
+"Root URL of the OpenAI-compatible API, without a trailing /chat/completions."
+" Point this at a local Ollama or vLLM instance to keep lead data off the "
+"network entirely."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_request_log__state
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__state
+msgid "State"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "Status"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__ai_request_log__state__success
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_search
+msgid "Success"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__suggested_tag_ids
+msgid "Suggested Tags"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_crm_lead_ai_suggestion__ai_score
+msgid ""
+"Suggested by the AI model, 0-100. Kept separate from Probability, which is "
+"Odoo's own predictive lead scoring — see README."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__summary
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_crm_lead_ai_suggestion_form
+msgid "Summary"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__system_prompt
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_form
+msgid "System Prompt"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_crm_lead_ai_suggestion__unmatched_tag_names
+msgid ""
+"Tag names proposed by the model that don't match any existing crm.tag. Shown"
+" for information only; never turned into real tags or applied to the lead."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_provider__code
+msgid ""
+"Technical implementation used to reach the provider. A single OpenAI-"
+"compatible implementation covers OpenAI, Ollama, vLLM, LM Studio, Groq and "
+"Together — they all expose /v1/chat/completions; only base_url changes."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__temperature
+msgid "Temperature"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead.py:0
+msgid ""
+"The AI analysis failed for %(count)s lead(s):\n"
+"%(errors)s"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead.py:0
+msgid "The AI analysis failed: %s"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/ai_provider.py:0
+msgid "The AI provider is temporarily unavailable (%s)."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/ai_provider.py:0
+msgid "The AI provider rejected the request (%s)."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "The AI response contains unexpected fields: %s"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "The AI response is missing required fields: %s"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "The AI response is not a JSON object."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead_ai_suggestion.py:0
+msgid "The AI response is not valid JSON."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/crm_lead.py:0
+msgid "The AI response was invalid and was discarded: %s"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_ai_provider__timeout
+msgid "Timeout"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/ai_provider.py:0
+msgid "Timeout contacting the AI provider."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_list
+msgid "Total Cost"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_request_log_list
+msgid "Total Duration (ms)"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields.selection,name:crm_lead_ai_triage.selection__crm_lead_ai_suggestion__intent__unclear
+msgid "Unclear"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/ai_provider.py:0
+msgid "Unexpected response format from the AI provider."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,field_description:crm_lead_ai_triage.field_crm_lead_ai_suggestion__unmatched_tag_names
+msgid "Unmatched Tag Names"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#. odoo-python
+#: code:addons/crm_lead_ai_triage/models/ai_provider.py:0
+msgid "Unsupported AI provider code: %s"
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_ai_provider__auto_apply_score_threshold
+msgid ""
+"When the suggested score is at or above this value, it is written to the "
+"lead automatically. 0 disables auto-apply. Suggested tags are NEVER auto-"
+"applied regardless of this setting — see DESIGN.md section 4.3."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model:ir.model.fields,help:crm_lead_ai_triage.field_crm_lead_ai_suggestion__auto_applied_score
+msgid ""
+"Whether ai_score was written to the lead automatically because it met the "
+"provider's auto-apply threshold. Tags are never auto-applied, regardless of "
+"this flag."
+msgstr ""
+
+#. module: crm_lead_ai_triage
+#: model_terms:ir.ui.view,arch_db:crm_lead_ai_triage.view_ai_provider_form
+msgid "e.g. OpenAI production"
+msgstr ""

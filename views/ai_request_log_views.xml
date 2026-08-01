@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_request_log_list" model="ir.ui.view">
+        <field name="name">ai.request.log.list</field>
+        <field name="model">ai.request.log</field>
+        <field name="arch" type="xml">
+            <list string="AI Request Logs" default_order="create_date desc" create="false" edit="false">
+                <field name="create_date"/>
+                <field name="provider_id"/>
+                <field name="model"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <field name="state" decoration-danger="state == 'error'" decoration-warning="state == 'invalid'" decoration-success="state == 'success'"/>
+                <field name="duration_ms" sum="Total Duration (ms)"/>
+                <field name="input_tokens" sum="Input Tokens"/>
+                <field name="output_tokens" sum="Output Tokens"/>
+                <field name="cost" sum="Total Cost"/>
+                <field name="attempt_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_request_log_pivot" model="ir.ui.view">
+        <field name="name">ai.request.log.pivot</field>
+        <field name="model">ai.request.log</field>
+        <field name="arch" type="xml">
+            <pivot string="AI Spend" sample="1">
+                <field name="model" type="row"/>
+                <field name="create_date" interval="month" type="col"/>
+                <field name="cost" type="measure"/>
+                <field name="input_tokens" type="measure"/>
+                <field name="output_tokens" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ai_request_log_form" model="ir.ui.view">
+        <field name="name">ai.request.log.form</field>
+        <field name="model">ai.request.log</field>
+        <field name="arch" type="xml">
+            <form string="AI Request Log" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="provider_id"/>
+                            <field name="model"/>
+                            <field name="res_model"/>
+                            <field name="res_id"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="duration_ms"/>
+                            <field name="input_tokens"/>
+                            <field name="output_tokens"/>
+                            <field name="cost"/>
+                            <field name="attempt_count"/>
+                        </group>
+                    </group>
+                    <field name="error_message" placeholder="No error" invisible="state == 'success'"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_request_log_search" model="ir.ui.view">
+        <field name="name">ai.request.log.search</field>
+        <field name="model">ai.request.log</field>
+        <field name="arch" type="xml">
+            <search string="AI Request Logs">
+                <field name="provider_id"/>
+                <field name="model"/>
+                <field name="res_model"/>
+                <filter string="Success" name="filter_success" domain="[('state', '=', 'success')]"/>
+                <filter string="Invalid" name="filter_invalid" domain="[('state', '=', 'invalid')]"/>
+                <filter string="Error" name="filter_error" domain="[('state', '=', 'error')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Provider" name="group_provider_id" context="{'group_by': 'provider_id'}"/>
+                    <filter string="Model" name="group_model" context="{'group_by': 'model'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_request_log" model="ir.actions.act_window">
+        <field name="name">AI Request Logs</field>
+        <field name="res_model">ai.request.log</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="search_view_id" ref="view_ai_request_log_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No AI requests logged yet
+            </p><p>
+                Every call to an AI provider — successful, invalid or
+                failed — is logged here with duration, tokens and cost.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_ai_request_log"
+        name="AI Request Logs"
+        parent="crm.crm_menu_config"
+        action="action_ai_request_log"
+        groups="sales_team.group_sale_manager"
+        sequence="31"
+    />
+</odoo>

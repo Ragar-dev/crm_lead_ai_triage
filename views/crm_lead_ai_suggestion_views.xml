@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_ai_suggestion_list" model="ir.ui.view">
+        <field name="name">crm.lead.ai.suggestion.list</field>
+        <field name="model">crm.lead.ai.suggestion</field>
+        <field name="arch" type="xml">
+            <list
+                string="AI Suggestions"
+                create="false"
+                edit="false"
+                decoration-muted="state == 'discarded'"
+                decoration-success="state == 'accepted'"
+            >
+                <field name="create_date"/>
+                <field name="summary"/>
+                <field name="detected_language"/>
+                <field name="industry"/>
+                <field name="intent"/>
+                <field name="ai_score"/>
+                <field name="auto_applied_score"/>
+                <field name="state"/>
+                <button
+                    name="action_accept"
+                    type="object"
+                    string="Accept"
+                    icon="fa-check"
+                    invisible="state != 'pending'"
+                />
+                <button
+                    name="action_discard"
+                    type="object"
+                    string="Discard"
+                    icon="fa-times"
+                    invisible="state != 'pending'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_ai_suggestion_form" model="ir.ui.view">
+        <field name="name">crm.lead.ai.suggestion.form</field>
+        <field name="model">crm.lead.ai.suggestion</field>
+        <field name="arch" type="xml">
+            <form string="AI Suggestion" create="false" edit="false">
+                <header>
+                    <button name="action_accept" type="object" string="Accept" class="oe_highlight" invisible="state != 'pending'"/>
+                    <button name="action_discard" type="object" string="Discard" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,accepted,discarded"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="lead_id"/>
+                            <field name="detected_language"/>
+                            <field name="industry"/>
+                            <field name="intent"/>
+                            <field name="intent_reason"/>
+                        </group>
+                        <group>
+                            <field name="ai_score"/>
+                            <field name="auto_applied_score"/>
+                            <field name="suggested_tag_ids" widget="many2many_tags"/>
+                            <field name="unmatched_tag_names"/>
+                        </group>
+                    </group>
+                    <group string="Summary">
+                        <field name="summary" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
