@@ -1,100 +1,106 @@
-# Funcionalidades y guía de uso
+# CRM Lead AI Triage
 
-Guía funcional del módulo, pensada para quien lo instala y lo usa desde la
-interfaz (no para quien lee el código).
+[![License: AGPL-3](https://img.shields.io/badge/license-AGPL--3-blue.svg)](http://www.gnu.org/licenses/agpl-3.0-standalone.html)
 
-## ¿Qué problema resuelve?
+Sends incoming CRM leads to an LLM to get a summary, language, sector,
+purchase-intent signal and suggested tags/score — always as a reviewable
+suggestion, never applied automatically to what matters.
 
-Los leads que entran por formulario web, email o importación llegan sin
-cualificar: texto libre, en cualquier idioma, sin sector ni indicación de
-intención de compra. El comercial pierde tiempo leyéndolos uno a uno para
-decidir cuáles merecen llamada. Este módulo pide a un modelo de lenguaje un
-resumen, el idioma, el sector estimado, una señal de intención y una
-propuesta de etiquetas y puntuación — siempre como sugerencia revisable.
+**Odoo version:** 18.0 · **License:** AGPL-3
 
-## Funcionalidades
+## What problem does it solve?
 
-### 1. Configuración del proveedor de IA (*CRM > Configuración > AI Providers*)
+Leads coming in through web forms, email or import arrive unqualified: free
+text, in any language, with no sector or purchase-intent indication. Sales
+reps waste time reading them one by one to decide which ones deserve a call.
+This module asks a language model for a summary, the language, the
+estimated sector, an intent signal and a proposed set of tags and score —
+always as a reviewable suggestion.
 
-Un registro `ai.provider` por compañía, compatible con cualquier API que
-implemente `/v1/chat/completions` (OpenAI, Ollama, vLLM, LM Studio, Groq,
-Together...). La clave de API solo es visible para *Ajustes Técnicos*
-(`base.group_system`), ni siquiera un usuario con acceso al proveedor puede
-leerla si no pertenece a ese grupo.
+## Features
 
-Incluye redacción opcional de datos personales (`anonymize_pii`), un umbral
-de auto-aplicación del score (`auto_apply_score_threshold`, 0 = desactivado)
-y retención configurable del log (`log_retention_days`, purgado por un cron
-diario).
+### 1. AI provider configuration (*CRM > Configuration > AI Providers*)
 
-Requiere el grupo *Ventas / Administrador*.
+One `ai.provider` record per company, compatible with any API implementing
+`/v1/chat/completions` (OpenAI, Ollama, vLLM, LM Studio, Groq, Together...).
+The API key is only visible to *Technical Settings*
+(`base.group_system`), so not even a user with access to the provider record
+can read it unless they belong to that group.
 
-### 2. Botón "Analyze with AI" en el lead
+Includes optional redaction of personal data (`anonymize_pii`), an
+auto-apply score threshold (`auto_apply_score_threshold`, 0 = disabled) and
+configurable log retention (`log_retention_days`, purged by a daily cron).
 
-En la ficha de cualquier lead u oportunidad. Hace una llamada síncrona al
-proveedor configurado para la compañía del lead — es una petición de red,
-puede tardar unos segundos. El resultado aparece como una nueva sugerencia
-en la pestaña **AI Triage** y en el botón inteligente *AI Suggestions*.
+Requires the *Sales / Administrator* group.
 
-Si la llamada falla (timeout, error del proveedor, respuesta inválida), el
-lead queda intacto, se ve un mensaje de error claro y el fallo queda
-registrado en el log — nunca una traza en bruto.
+### 2. "Analyze with AI" button on the lead
 
-Requiere el grupo *Ventas / Usuario*.
+On the form view of any lead or opportunity. Makes a synchronous call to the
+provider configured for the lead's company — it's a network request, it can
+take a few seconds. The result appears as a new suggestion in the **AI
+Triage** tab and on the *AI Suggestions* smart button.
 
-### 3. Revisión de sugerencias: aceptar o descartar
+If the call fails (timeout, provider error, invalid response), the lead is
+left untouched, a clear error message is shown and the failure is logged —
+never a raw stack trace.
 
-Cada sugerencia muestra resumen, idioma detectado, sector, intención (con
-motivo), etiquetas propuestas y puntuación (`ai_score`, campo propio,
-independiente del `probability` predictivo nativo de Odoo).
+Requires the *Sales / User* group.
 
-- **Aceptar**: aplica las etiquetas propuestas (contrastadas contra
-  `crm.tag` existentes; el módulo nunca crea etiquetas nuevas) y el score al
-  lead.
-- **Descartar**: la sugerencia queda marcada como descartada, sin tocar el
-  lead.
+### 3. Reviewing suggestions: accept or discard
 
-Reanalizar un lead no sustituye las sugerencias anteriores: se acumulan como
-histórico.
+Each suggestion shows the summary, detected language, sector, intent (with
+a reason), proposed tags and score (`ai_score`, a dedicated field,
+independent of Odoo's native predictive `probability`).
 
-### 4. Auto-aplicación del score por umbral
+- **Accept**: applies the proposed tags (matched against existing
+  `crm.tag` records; the module never creates new tags) and the score to
+  the lead.
+- **Discard**: the suggestion is marked as discarded, the lead is left
+  untouched.
 
-Si `auto_apply_score_threshold` está activo y la puntuación sugerida lo
-supera, el `ai_score` se escribe en el lead sin esperar aceptación manual.
-**Las etiquetas nunca se auto-aplican**, con umbral o sin él — es la
-mitigación principal frente a inyección de prompt (ver `DESIGN.md` sección
-4): lo peor que puede lograr un lead malicioso es inflar un número interno,
-nunca disparar una automatización basada en etiquetas.
+Re-analyzing a lead does not replace earlier suggestions: they accumulate
+as history.
 
-### 5. Log de peticiones (*CRM > Configuración > AI Request Logs*)
+### 4. Auto-applying the score by threshold
 
-Una fila por cada llamada — éxito, respuesta inválida o error — con
-proveedor, modelo, duración, tokens, coste estimado y número de intentos.
-Vista de lista y pivote para ver gasto por mes y por modelo.
+If `auto_apply_score_threshold` is enabled and the suggested score exceeds
+it, `ai_score` is written to the lead without waiting for manual
+acceptance. **Tags are never auto-applied**, threshold or not — this is the
+main mitigation against prompt injection: even if a malicious lead tries to
+manipulate the model into inflating its own priority, the worst it can
+achieve is an inflated internal number; it can never trigger a
+tag-based automation on its own, since tags always require a human to
+review and accept the suggestion first.
 
-Requiere el grupo *Ventas / Administrador*.
+### 5. Request log (*CRM > Configuration > AI Request Logs*)
 
-## Permisos
+One row per call — success, invalid response or error — with provider,
+model, duration, tokens, estimated cost and number of attempts. List and
+pivot views to see spend by month and by model.
 
-| Grupo | Puede |
+Requires the *Sales / Administrator* group.
+
+## Permissions
+
+| Group | Can |
 | --- | --- |
-| Ventas / Usuario | Analizar leads, aceptar o descartar sugerencias |
-| Ventas / Administrador | Además, configurar proveedores y ver el log de peticiones y coste |
-| Ajustes Técnicos | Además, leer y editar la clave de API |
+| Sales / User | Analyze leads, accept or discard suggestions |
+| Sales / Administrator | Also configure providers and view the request/cost log |
+| Technical Settings | Also read and edit the API key |
 
-## Flujo de ejemplo
+## Example flow
 
-1. Un administrador configura un `ai.provider` para su compañía (URL, clave,
-   modelo).
-2. Un comercial abre un lead recién llegado y pulsa **Analyze with AI**.
-3. Revisa la sugerencia: resumen, sector, intención, etiquetas y score.
-4. Si le convence, pulsa **Aceptar**: las etiquetas y el score quedan en el
-   lead. Si no, **Descartar**.
-5. El administrador revisa periódicamente *AI Request Logs* para controlar
-   el gasto y detectar fallos recurrentes de un proveedor.
+1. An administrator configures an `ai.provider` for their company (URL,
+   key, model).
+2. A sales rep opens a newly arrived lead and clicks **Analyze with AI**.
+3. They review the suggestion: summary, sector, intent, tags and score.
+4. If convinced, they click **Accept**: the tags and score are written to
+   the lead. If not, **Discard**.
+5. The administrator periodically reviews *AI Request Logs* to monitor
+   spend and spot recurring failures from a provider.
 
-## Limitaciones conocidas
+## Known limitations
 
-Ver [`readme/ROADMAP.rst`](readme/ROADMAP.rst): de momento el disparo es
-siempre manual (el procesado por lotes con cron llega en `18.0.1.1.0`), y no
-se guarda el prompt ni la respuesta en bruto para depuración.
+See [`readme/ROADMAP.rst`](readme/ROADMAP.rst): for now triggering is
+always manual (batch processing via cron lands in `18.0.1.1.0`), and
+neither the prompt nor the raw response is stored for debugging.
