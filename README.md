@@ -1,9 +1,7 @@
 # Funcionalidades y guía de uso
 
 Guía funcional del módulo, pensada para quien lo instala y lo usa desde la
-interfaz (no para quien lee el código). El diseño completo, con las
-decisiones de arquitectura y su justificación, está en
-[`DESIGN.md`](DESIGN.md).
+interfaz (no para quien lee el código).
 
 ## ¿Qué problema resuelve?
 

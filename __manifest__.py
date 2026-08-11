@@ -8,7 +8,7 @@
     "version": "18.0.1.0.0",
     "category": "Sales/CRM",
     "author": "Raúl García Delgado",
-    "website": "https://github.com/Ragar-dev/Odoo",
+    "website": "https://github.com/Ragar-dev/crm_lead_ai_triage",
     "license": "AGPL-3",
     "development_status": "Beta",
     "depends": ["crm"],
